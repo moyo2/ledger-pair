@@ -1,5 +1,7 @@
 # Ledger Pair
 
+**[Try the live demo](https://moyo2.github.io/ledger-pair/)**
+
 A small Node.js command-line utility that compares two CSV exports by exact reference and amount. It produces JSON and never changes either input file. All example records are fictional.
 
 ## Quick start
