@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Compare two ledger CSV exports by reference and exact amount. No upload required.">
+  <title>Ledger Pair | Gift Moyo</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Gift Moyo / Spreadsheet tools</span>
+    <h1>Ledger Pair</h1>
+    <p>Compare two CSVs by reference and exact amount. Review missing records, amount differences and duplicates before making changes to either ledger.</p>
+    <span class="privacy">Runs in this tab. Nothing you paste is uploaded or saved by the demo.</span>
+  </header>
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title">Paste your CSVs</h2>
+    <p id="format">Use <code>reference,amount</code> as the first row. Use the same currency in both files and enter plain decimals with up to two fractional digits. Amounts are never rounded.</p>
+    <form id="compare-form" action="#" autocomplete="off">
+      <div class="inputs">
+        <label>Left CSV <span>Example: ledger export</span>
+          <textarea id="left" spellcheck="false" autocapitalize="off" cols="34" rows="8" aria-describedby="format" placeholder="reference,amount"></textarea>
+        </label>
+        <label>Right CSV <span>Example: bank export</span>
+          <textarea id="right" spellcheck="false" autocapitalize="off" cols="34" rows="8" aria-describedby="format" placeholder="reference,amount"></textarea>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit">Compare CSVs</button>
+        <button class="secondary" type="button" id="sample">Try sample</button>
+        <button class="secondary" type="button" id="clear">Clear</button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+    <noscript>This demo requires JavaScript to compare the CSVs in your browser.</noscript>
+  </section>
+  <section class="panel" aria-labelledby="result-title">
+    <h2 id="result-title">Comparison</h2>
+    <p id="result-status" role="status" aria-atomic="true">Paste two CSVs or try the sample to begin.</p>
+    <div id="result" hidden>
+      <dl id="summary" class="summary"></dl>
+      <h3>Flagged references</h3>
+      <div id="flag-table" class="table-wrap" hidden>
+        <table>
+          <caption>Exceptions with original CSV line numbers</caption>
+          <thead><tr><th scope="col">Reference</th><th scope="col">Result</th><th scope="col">Left amount (line)</th><th scope="col">Right amount (line)</th></tr></thead>
+          <tbody id="flags"></tbody>
+        </table>
+      </div>
+      <p id="flag-note"></p>
+    </div>
+  </section>
+  <footer>Gift Moyo · Demo data is fictional. <a href="https://github.com/moyo2/ledger-pair">Source and CLI instructions</a></footer>
+</main>
+</body>
+</html>
